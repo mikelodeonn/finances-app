@@ -1,6 +1,7 @@
-function validate(schema) {
+function validate(schema, source = 'body') {
   return (req, res, next) => {
-    const { error, value } = schema.validate(req.body, {
+    const input = source === 'query' ? req.query : req.body;
+    const { error, value } = schema.validate(input, {
       abortEarly: false,
       convert: true,
     });
@@ -9,7 +10,11 @@ function validate(schema) {
       return next(error);
     }
 
-    req.body = value;
+    if (source === 'query') {
+      req.validatedQuery = value;
+    } else {
+      req.body = value;
+    }
     return next();
   };
 }

@@ -1,6 +1,7 @@
 const express = require('express');
 const accountsRouter = require('./AccountRouter');
 const savingsGoalRouter = require('./SavingsGoalRouter');
+const transactionsRouter = require('./TransactionRouter');
 
 function routerApi(app) {
   const router = express.Router();
@@ -8,6 +9,7 @@ function routerApi(app) {
 
   router.use('/accounts', accountsRouter);
   router.use('/savingsGoals', savingsGoalRouter);
+  router.use('/transactions', transactionsRouter);
 }
 
 module.exports = routerApi;
