@@ -1,121 +1,150 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import {
+  ArrowDownLeft,
+  ArrowLeftRight,
+  ArrowUpRight,
+  LayoutDashboard,
+  Plus,
+  Target,
+  Wallet,
+} from 'lucide-react'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const navigation = [
+  { label: 'Resumen', href: '/', icon: LayoutDashboard, active: true },
+  { label: 'Movimientos', href: '/movimientos', icon: ArrowLeftRight },
+  { label: 'Cuentas', href: '/cuentas', icon: Wallet },
+  { label: 'Metas de ahorro', href: '/metas', icon: Target },
+]
 
+const summaryItems = [
+  { label: 'Saldo total', amount: '—', icon: Wallet, tone: 'green' },
+  { label: 'Ingresos del mes', amount: '—', icon: ArrowDownLeft, tone: 'blue' },
+  { label: 'Gastos del mes', amount: '—', icon: ArrowUpRight, tone: 'orange' },
+]
+
+function Sidebar() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <aside className="sidebar" aria-label="Navegación principal">
+      <a className="brand" href="/" aria-label="Finanzas, ir al resumen">
+        <span className="brand__mark" aria-hidden="true">
+          F
+        </span>
+        <span className="brand__name">finanzas</span>
+      </a>
 
-      <div className="ticks"></div>
+      <p className="sidebar__caption">MENÚ</p>
+      <nav className="sidebar__navigation">
+        {navigation.map(({ label, href, icon: Icon, active }) => (
+          <a
+            className={`sidebar__link${active ? ' sidebar__link--active' : ''}`}
+            href={href}
+            aria-current={active ? 'page' : undefined}
+            key={label}
+          >
+            <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <div className="sidebar__footer">
+        <span className="sidebar__avatar" aria-hidden="true">
+          U
+        </span>
+        <span className="sidebar__profile-copy">
+          <strong>Mi perfil</strong>
+          <span>Finanzas personales</span>
+        </span>
+      </div>
+    </aside>
+  )
+}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+function SummaryCard({ label, amount, icon: Icon, tone }) {
+  return (
+    <article className="summary-card">
+      <div className={`summary-card__icon summary-card__icon--${tone}`}>
+        <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+      </div>
+      <p className="summary-card__label">{label}</p>
+      <p className="summary-card__amount">{amount}</p>
+      <p className="summary-card__note">Se mostrará al conectar tus datos</p>
+    </article>
+  )
+}
+
+function App() {
+  return (
+    <div className="app-shell">
+      <Sidebar />
+
+      <main className="main-content">
+        <header className="topbar">
+          <div>
+            <p className="topbar__eyebrow">TU ESPACIO FINANCIERO</p>
+            <h1 className="topbar__title">Resumen</h1>
+          </div>
+          <button className="profile-button" type="button">
+            <span className="profile-button__avatar" aria-hidden="true">
+              U
+            </span>
+            <span>Mi perfil</span>
+          </button>
+        </header>
+
+        <section className="welcome-panel" aria-labelledby="welcome-title">
+          <div>
+            <p className="welcome-panel__eyebrow">FINANZAS PERSONALES</p>
+            <h2 id="welcome-title">Toma el control de tu dinero</h2>
+            <p className="welcome-panel__description">
+              Registra tus movimientos y avanza hacia tus metas, paso a paso.
+            </p>
+          </div>
+          <div className="welcome-panel__decoration" aria-hidden="true">
+            <span className="welcome-panel__circle welcome-panel__circle--one" />
+            <span className="welcome-panel__circle welcome-panel__circle--two" />
+            <span className="welcome-panel__decoration-mark">$</span>
+          </div>
+        </section>
+
+        <section className="summary-section" aria-labelledby="summary-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-heading__eyebrow">VISTA GENERAL</p>
+              <h2 id="summary-title">Tu resumen</h2>
+            </div>
+            <span className="period-label">Este mes</span>
+          </div>
+
+          <div className="summary-grid">
+            {summaryItems.map((item) => (
+              <SummaryCard key={item.label} {...item} />
+            ))}
+          </div>
+        </section>
+
+        <section className="activity-panel" aria-labelledby="activity-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-heading__eyebrow">ACTIVIDAD</p>
+              <h2 id="activity-title">Movimientos recientes</h2>
+            </div>
+            <a className="text-link" href="/movimientos">
+              Ver movimientos
+            </a>
+          </div>
+          <div className="empty-state">
+            <span className="empty-state__icon" aria-hidden="true">
+              <Plus size={21} />
+            </span>
+            <p className="empty-state__title">Tu actividad aparecerá aquí</p>
+            <p className="empty-state__description">
+              Cuando registres un movimiento, podrás consultarlo en esta sección.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
   )
 }
 
