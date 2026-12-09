@@ -444,6 +444,222 @@
   margin-top: 15px;
 }
 
+.accounts-count {
+  background: var(--color-primary-soft);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 650;
+  padding: 7px 11px;
+}
+
+.accounts-total {
+  align-items: center;
+  background: var(--color-primary);
+  border-radius: 14px;
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 19px;
+  padding: 18px 21px;
+}
+
+.accounts-total > span:first-child {
+  color: rgb(255 255 255 / 75%);
+  font-size: 11px;
+}
+
+.accounts-total strong {
+  font-family: var(--font-display);
+  font-size: 23px;
+  grid-column: 1;
+  grid-row: 2;
+  letter-spacing: -0.5px;
+  margin-top: 4px;
+}
+
+.accounts-total__note {
+  color: rgb(255 255 255 / 72%);
+  font-size: 10px;
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.accounts-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.account-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  min-width: 0;
+  padding: 18px;
+}
+
+.account-card__top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.account-card__icon {
+  align-items: center;
+  border-radius: 10px;
+  display: inline-flex;
+  height: 39px;
+  justify-content: center;
+  width: 39px;
+}
+
+.account-card__icon--cash {
+  background: #e8f4ed;
+  color: #2a8054;
+}
+
+.account-card__icon--debit {
+  background: #eaf1fc;
+  color: #4f75b7;
+}
+
+.account-card__icon--savings {
+  background: #f1edfa;
+  color: #7864ae;
+}
+
+.account-card__icon--credit {
+  background: #fff1e5;
+  color: #c47a3a;
+}
+
+.account-card__icon--default {
+  background: var(--color-background);
+  color: var(--color-muted-strong);
+}
+
+.account-card__type {
+  background: var(--color-background);
+  border-radius: 999px;
+  color: var(--color-muted-strong);
+  font-size: 10px;
+  padding: 5px 9px;
+}
+
+.account-card__details {
+  margin: 18px 0 20px;
+  min-height: 43px;
+}
+
+.account-card__details h2 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.account-card__description {
+  color: var(--color-muted-strong);
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-card__description--muted {
+  color: var(--color-muted);
+}
+
+.account-card__balance {
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 13px;
+}
+
+.account-card__balance span {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.account-card__balance strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.accounts-state {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  color: var(--color-muted-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+  min-height: 200px;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.accounts-state > p {
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 370px;
+}
+
+.accounts-state h2 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  margin: 0;
+}
+
+.accounts-state--error {
+  border-color: #f0d7d3;
+  color: #9c4036;
+}
+
+.accounts-state__icon {
+  align-items: center;
+  background: var(--color-primary-soft);
+  border-radius: 50%;
+  color: var(--color-primary);
+  display: inline-flex;
+  height: 43px;
+  justify-content: center;
+  width: 43px;
+}
+
+.accounts-retry {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-primary);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  gap: 7px;
+  padding: 8px 11px;
+}
+
+.accounts-retry:hover {
+  background: var(--color-primary-soft);
+}
+
 .not-found-page {
   align-items: center;
   display: flex;
@@ -708,6 +924,10 @@
 
   .welcome-panel__decoration {
     margin-right: 0;
+  }
+
+  .accounts-grid {
+    grid-template-columns: 1fr;
   }
 }
 

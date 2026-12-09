@@ -1,6 +1,7 @@
 import { Outlet, Route, Routes } from 'react-router-dom'
 import Sidebar from './components/layouts/Sidebar'
 import { GuestRoute, ProtectedRoute } from './components/routes/RouteGuards'
+import AccountsPage from './pages/AccountsPage'
 import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
 import ModulePage from './pages/ModulePage'
@@ -49,15 +50,7 @@ function App() {
               />
             }
           />
-          <Route
-            path="cuentas"
-            element={
-              <ModulePage
-                title="Cuentas"
-                description="Administra las cuentas que usas para organizar tu dinero."
-              />
-            }
-          />
+          <Route path="cuentas" element={<AccountsPage />} />
           <Route
             path="metas"
             element={
