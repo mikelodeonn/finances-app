@@ -5,6 +5,7 @@ import {
   UserRound,
   Wallet,
 } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
 
 const navigation = [
   { label: 'Resumen', href: '/', icon: LayoutDashboard },
@@ -13,33 +14,31 @@ const navigation = [
   { label: 'Metas de ahorro', href: '/metas', icon: Target },
 ]
 
-function Sidebar({ activeItem = 'Resumen' }) {
+function Sidebar() {
   return (
     <aside className="sidebar" aria-label="Navegación principal">
-      <a className="brand" href="/" aria-label="Finanzas, ir al resumen">
+      <NavLink className="brand" to="/" aria-label="Finanzas, ir al resumen">
         <span className="brand__mark" aria-hidden="true">
           F
         </span>
         <span className="brand__name">finanzas</span>
-      </a>
+      </NavLink>
 
       <p className="sidebar__caption">MENÚ</p>
       <nav className="sidebar__navigation">
-        {navigation.map(({ label, href, icon: Icon }) => {
-          const isActive = label === activeItem
-
-          return (
-            <a
-              className={`sidebar__link${isActive ? ' sidebar__link--active' : ''}`}
-              href={href}
-              aria-current={isActive ? 'page' : undefined}
-              key={label}
-            >
-              <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-              <span>{label}</span>
-            </a>
-          )
-        })}
+        {navigation.map(({ label, href, icon: Icon }) => (
+          <NavLink
+            className={({ isActive }) =>
+              `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+            }
+            end={href === '/'}
+            key={label}
+            to={href}
+          >
+            <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+            <span>{label}</span>
+          </NavLink>
+        ))}
       </nav>
 
       <div className="sidebar__footer">
