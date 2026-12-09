@@ -5,6 +5,7 @@ import AccountsPage from './pages/AccountsPage'
 import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
 import ModulePage from './pages/ModulePage'
+import MovementsPage from './pages/MovementsPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
 import './App.css'
@@ -41,15 +42,7 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<PrivateLayout />}>
           <Route index element={<DashboardPage />} />
-          <Route
-            path="movimientos"
-            element={
-              <ModulePage
-                title="Movimientos"
-                description="Consulta y organiza tus ingresos, gastos y aportaciones."
-              />
-            }
-          />
+          <Route path="movimientos" element={<MovementsPage />} />
           <Route path="cuentas" element={<AccountsPage />} />
           <Route
             path="metas"
