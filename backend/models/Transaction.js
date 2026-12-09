@@ -27,17 +27,16 @@ const transactionSchema = new mongoose.Schema(
 transactionSchema.index({ user: 1, date: -1 });
 transactionSchema.index({ goal: 1 });
 
-transactionSchema.pre('validate', function (next) {
+transactionSchema.pre('validate', function () {
   if (this.type === 'saving' && !this.goal) {
-    return next(new Error('Una aportación (saving) requiere una meta'));
+    throw new Error('Una aportación (saving) requiere una meta');
   }
   if (this.type !== 'saving' && this.goal) {
-    return next(new Error('income y expense no pueden tener meta'));
+    throw new Error('income y expense no pueden tener meta');
   }
   if (this.type && !CATEGORIES[this.type].includes(this.category)) {
-    return next(new Error(`Categoría no válida para ${this.type}`));
+    throw new Error(`Categoría no válida para ${this.type}`);
   }
-  next();
 });
 
 module.exports = mongoose.model('Transaction', transactionSchema);
