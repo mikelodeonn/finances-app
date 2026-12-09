@@ -18,21 +18,22 @@ function getLocalDate() {
   return `${today.getFullYear()}-${month}-${day}`
 }
 
-function MovementForm({ onClose, onCreated }) {
+function MovementForm({ movement = null, onClose, onSaved }) {
+  const isEditing = Boolean(movement)
   const [accounts, setAccounts] = useState([])
   const [goals, setGoals] = useState([])
   const [isLoadingOptions, setIsLoadingOptions] = useState(true)
   const [optionsError, setOptionsError] = useState('')
   const [goalsError, setGoalsError] = useState('')
-  const [form, setForm] = useState({
-    type: 'expense',
-    account: '',
-    goal: '',
-    amount: '',
-    category: 'alimentación',
-    description: '',
-    date: getLocalDate(),
-  })
+  const [form, setForm] = useState(() => ({
+    type: movement?.type || 'expense',
+    account: movement?.account?._id || movement?.account || '',
+    goal: movement?.goal?._id || movement?.goal || '',
+    amount: movement?.amount?.toString() || '',
+    category: movement?.category || 'alimentación',
+    description: movement?.description || '',
+    date: movement?.date ? new Date(movement.date).toISOString().slice(0, 10) : getLocalDate(),
+  }))
   const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -54,7 +55,7 @@ function MovementForm({ onClose, onCreated }) {
         setAccounts(loadedAccounts)
         setForm((currentForm) => ({
           ...currentForm,
-          account: loadedAccounts[0]?._id || '',
+          account: currentForm.account || loadedAccounts[0]?._id || '',
         }))
       } else {
         setOptionsError(
@@ -132,7 +133,7 @@ function MovementForm({ onClose, onCreated }) {
     setIsSubmitting(true)
 
     try {
-      const createdMovement = await movementService.create({
+      const movementData = {
         account: form.account,
         goal: form.type === 'saving' ? form.goal : null,
         type: form.type,
@@ -140,8 +141,11 @@ function MovementForm({ onClose, onCreated }) {
         category: form.category,
         description: form.description.trim(),
         date: form.date,
-      })
-      onCreated(createdMovement)
+      }
+      const savedMovement = isEditing
+        ? await movementService.update(movement._id, movementData)
+        : await movementService.create(movementData)
+      onSaved(savedMovement)
     } catch (error) {
       setErrorMessage(
         error.response?.data?.message || 'No se pudo guardar el movimiento. Inténtalo de nuevo.',
@@ -162,8 +166,12 @@ function MovementForm({ onClose, onCreated }) {
       >
         <header className="account-modal__header">
           <div>
-            <p className="section-heading__eyebrow">NUEVO REGISTRO</p>
-            <h2 id="movement-form-title">Agregar movimiento</h2>
+            <p className="section-heading__eyebrow">
+              {isEditing ? 'EDITAR REGISTRO' : 'NUEVO REGISTRO'}
+            </p>
+            <h2 id="movement-form-title">
+              {isEditing ? 'Editar movimiento' : 'Agregar movimiento'}
+            </h2>
           </div>
           <button
             className="account-modal__close"
@@ -299,7 +307,9 @@ function MovementForm({ onClose, onCreated }) {
                 Cancelar
               </button>
               <button className="account-form__submit" disabled={isSubmitting} type="submit">
-                {isSubmitting ? 'Guardando…' : 'Guardar movimiento'}
+                {isSubmitting
+                  ? isEditing ? 'Actualizando…' : 'Guardando…'
+                  : isEditing ? 'Guardar cambios' : 'Guardar movimiento'}
               </button>
             </div>
           </form>

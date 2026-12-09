@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownLeft, ArrowUpRight, PiggyBank, Plus, RefreshCw } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, Pencil, PiggyBank, Plus, RefreshCw } from 'lucide-react'
 import MovementForm from '../components/movements/MovementForm'
 import movementService from '../services/MovementService'
 
@@ -36,6 +36,7 @@ function MovementsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [isFormOpen, setIsFormOpen] = useState(false)
+  const [movementToEdit, setMovementToEdit] = useState(null)
 
   useEffect(() => {
     let isMounted = true
@@ -94,6 +95,17 @@ function MovementsPage() {
     setReloadCount((count) => count + 1)
   }
 
+  function openCreateForm() {
+    setMovementToEdit(null)
+    setIsFormOpen(true)
+  }
+
+  function handleMovementSaved() {
+    setIsFormOpen(false)
+    setMovementToEdit(null)
+    setReloadCount((count) => count + 1)
+  }
+
   return (
     <main className="main-content movements-page">
       <header className="topbar">
@@ -103,7 +115,7 @@ function MovementsPage() {
         </div>
         <button
           className="accounts-add-button"
-          onClick={() => setIsFormOpen(true)}
+          onClick={openCreateForm}
           type="button"
         >
           <Plus size={16} aria-hidden="true" />
@@ -210,6 +222,18 @@ function MovementsPage() {
                         {dateFormatter.format(new Date(movement.date))}
                       </time>
                     </div>
+                    <button
+                      className="movement-row__edit"
+                      onClick={() => {
+                        setIsFormOpen(false)
+                        setMovementToEdit(movement)
+                      }}
+                      type="button"
+                      aria-label={`Editar movimiento ${movement.description || typeLabels[movement.type]}`}
+                      title="Editar movimiento"
+                    >
+                      <Pencil size={15} aria-hidden="true" />
+                    </button>
                   </article>
                 )
               })}
@@ -238,10 +262,14 @@ function MovementsPage() {
         )}
       </section>
 
-      {isFormOpen && (
+      {(isFormOpen || movementToEdit) && (
         <MovementForm
-          onClose={() => setIsFormOpen(false)}
-          onCreated={handleMovementCreated}
+          movement={movementToEdit}
+          onClose={() => {
+            setIsFormOpen(false)
+            setMovementToEdit(null)
+          }}
+          onSaved={movementToEdit ? handleMovementSaved : handleMovementCreated}
         />
       )}
     </main>

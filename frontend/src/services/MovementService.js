@@ -8,6 +8,11 @@ const movementService = {
     return data.transaction
   },
 
+  async update(movementId, movement) {
+    const { data } = await apiClient.patch(`${movementsPath}/${movementId}`, movement)
+    return data.transaction
+  },
+
   async getAll({ type, category, page = 1, limit = 10 } = {}) {
     const { data } = await apiClient.get(movementsPath, {
       params: { type, category, page, limit },
