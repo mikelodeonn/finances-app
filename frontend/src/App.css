@@ -453,6 +453,34 @@
   padding: 7px 11px;
 }
 
+.accounts-header__actions {
+  align-items: center;
+  display: flex;
+  gap: 9px;
+}
+
+.accounts-add-button {
+  align-items: center;
+  background: var(--color-primary);
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  gap: 7px;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  transition: background-color 150ms ease;
+}
+
+.accounts-add-button:hover {
+  background: var(--color-primary-dark);
+}
+
 .accounts-total {
   align-items: center;
   background: var(--color-primary);
@@ -658,6 +686,195 @@
 
 .accounts-retry:hover {
   background: var(--color-primary-soft);
+}
+
+.account-modal-backdrop {
+  align-items: center;
+  background: rgb(22 35 28 / 48%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 22px 16px;
+  position: fixed;
+  z-index: 10;
+}
+
+.account-modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgb(20 37 27 / 20%);
+  max-height: calc(100vh - 44px);
+  max-width: 500px;
+  overflow-y: auto;
+  padding: 22px;
+  width: 100%;
+}
+
+.account-modal__header {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.account-modal__header .section-heading__eyebrow {
+  color: var(--color-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  margin: 0 0 6px;
+}
+
+.account-modal__header h2 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+
+.account-modal__close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-muted-strong);
+  cursor: pointer;
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.account-modal__close:hover {
+  background: var(--color-background);
+  color: var(--color-ink);
+}
+
+.account-form {
+  display: grid;
+  gap: 14px;
+}
+
+.account-form__field {
+  display: grid;
+  gap: 7px;
+}
+
+.account-form__field > span {
+  color: var(--color-ink);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.account-form__field small {
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.account-form__field input,
+.account-form__field select,
+.account-form__field textarea {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-ink);
+  font-size: 12px;
+  min-height: 41px;
+  padding: 9px 11px;
+  width: 100%;
+}
+
+.account-form__field textarea {
+  line-height: 1.5;
+  min-height: 78px;
+  resize: vertical;
+}
+
+.account-form__field input:focus,
+.account-form__field select:focus,
+.account-form__field textarea:focus {
+  border-color: var(--color-primary);
+  outline: 3px solid rgb(23 107 77 / 10%);
+}
+
+.account-form__amount-input {
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-muted);
+  display: flex;
+  padding-left: 11px;
+}
+
+.account-form__amount-input:focus-within {
+  border-color: var(--color-primary);
+  outline: 3px solid rgb(23 107 77 / 10%);
+}
+
+.account-form__amount-input input {
+  border: 0;
+  outline: 0;
+}
+
+.account-form__amount-input input:focus {
+  outline: 0;
+}
+
+.account-form__error {
+  background: #fff1ef;
+  border: 1px solid #f5d0ca;
+  border-radius: 8px;
+  color: #a43c31;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 10px 11px;
+}
+
+.account-form__actions {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  margin-top: 3px;
+}
+
+.account-form__cancel,
+.account-form__submit {
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  min-height: 38px;
+  padding: 0 13px;
+}
+
+.account-form__cancel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted-strong);
+}
+
+.account-form__submit {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: white;
+}
+
+.account-form__submit:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.account-form__cancel:disabled,
+.account-form__submit:disabled,
+.account-modal__close:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .not-found-page {

@@ -4,9 +4,11 @@ import {
   CreditCard,
   Landmark,
   PiggyBank,
+  Plus,
   RefreshCw,
   Wallet,
 } from 'lucide-react'
+import AccountForm from '../components/accounts/AccountForm'
 import accountService from '../services/AccountService'
 
 const accountTypes = {
@@ -64,6 +66,7 @@ function AccountsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [reloadCount, setReloadCount] = useState(0)
+  const [isFormOpen, setIsFormOpen] = useState(false)
 
   useEffect(() => {
     let isMounted = true
@@ -98,6 +101,11 @@ function AccountsPage() {
     0,
   )
 
+  function handleAccountCreated(account) {
+    setAccounts((currentAccounts) => [account, ...currentAccounts])
+    setIsFormOpen(false)
+  }
+
   return (
     <main className="main-content accounts-page">
       <header className="topbar">
@@ -105,9 +113,19 @@ function AccountsPage() {
           <p className="topbar__eyebrow">TU ESPACIO FINANCIERO</p>
           <h1 className="topbar__title">Cuentas</h1>
         </div>
-        <span className="accounts-count">
-          {accounts.length} {accounts.length === 1 ? 'cuenta' : 'cuentas'}
-        </span>
+        <div className="accounts-header__actions">
+          <span className="accounts-count">
+            {accounts.length} {accounts.length === 1 ? 'cuenta' : 'cuentas'}
+          </span>
+          <button
+            className="accounts-add-button"
+            onClick={() => setIsFormOpen(true)}
+            type="button"
+          >
+            <Plus size={16} aria-hidden="true" />
+            <span>Nueva cuenta</span>
+          </button>
+        </div>
       </header>
 
       {!isLoading && !errorMessage && accounts.length > 0 && (
@@ -148,6 +166,14 @@ function AccountsPage() {
           </span>
           <h2>Aún no tienes cuentas</h2>
           <p>Cuando registres una cuenta, su saldo aparecerá en esta sección.</p>
+          <button
+            className="accounts-add-button"
+            onClick={() => setIsFormOpen(true)}
+            type="button"
+          >
+            <Plus size={16} aria-hidden="true" />
+            <span>Crear primera cuenta</span>
+          </button>
         </div>
       )}
 
@@ -157,6 +183,13 @@ function AccountsPage() {
             <AccountCard account={account} key={account._id} />
           ))}
         </section>
+      )}
+
+      {isFormOpen && (
+        <AccountForm
+          onClose={() => setIsFormOpen(false)}
+          onCreated={handleAccountCreated}
+        />
       )}
     </main>
   )
