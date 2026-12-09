@@ -3,11 +3,14 @@ import {
   Banknote,
   CreditCard,
   Landmark,
+  Pencil,
   PiggyBank,
   Plus,
   RefreshCw,
+  Trash2,
   Wallet,
 } from 'lucide-react'
+import AccountDeleteDialog from '../components/accounts/AccountDeleteDialog'
 import AccountForm from '../components/accounts/AccountForm'
 import accountService from '../services/AccountService'
 
@@ -27,7 +30,36 @@ function formatCurrency(value) {
   return currencyFormatter.format(Number(value) || 0)
 }
 
-function AccountCard({ account }) {
+function AccountsLoadingState() {
+  return (
+    <section
+      className="accounts-loading"
+      aria-label="Cargando cuentas"
+      aria-busy="true"
+      role="status"
+    >
+      <p className="accounts-loading__message">Cargando tus cuentas…</p>
+      <div className="accounts-grid" aria-hidden="true">
+        {[1, 2, 3].map((placeholder) => (
+          <article className="account-card account-card--loading" key={placeholder}>
+            <div className="account-loading__top">
+              <span className="account-loading__block account-loading__icon" />
+              <span className="account-loading__block account-loading__type" />
+            </div>
+            <span className="account-loading__block account-loading__name" />
+            <span className="account-loading__block account-loading__description" />
+            <div className="account-loading__balance">
+              <span className="account-loading__block account-loading__label" />
+              <span className="account-loading__block account-loading__amount" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function AccountCard({ account, onEdit, onDelete }) {
   const type = accountTypes[account.type] || {
     label: account.type || 'Cuenta',
     icon: Wallet,
@@ -41,7 +73,27 @@ function AccountCard({ account }) {
         <span className={`account-card__icon account-card__icon--${type.tone}`}>
           <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
         </span>
-        <span className="account-card__type">{type.label}</span>
+        <div className="account-card__actions">
+          <span className="account-card__type">{type.label}</span>
+          <button
+            className="account-card__edit"
+            onClick={() => onEdit(account)}
+            type="button"
+            aria-label={`Editar cuenta ${account.name}`}
+            title="Editar cuenta"
+          >
+            <Pencil size={15} aria-hidden="true" />
+          </button>
+          <button
+            className="account-card__delete"
+            onClick={() => onDelete(account)}
+            type="button"
+            aria-label={`Eliminar cuenta ${account.name}`}
+            title="Eliminar cuenta"
+          >
+            <Trash2 size={15} aria-hidden="true" />
+          </button>
+        </div>
       </div>
       <div className="account-card__details">
         <h2>{account.name}</h2>
@@ -67,6 +119,8 @@ function AccountsPage() {
   const [errorMessage, setErrorMessage] = useState('')
   const [reloadCount, setReloadCount] = useState(0)
   const [isFormOpen, setIsFormOpen] = useState(false)
+  const [accountToEdit, setAccountToEdit] = useState(null)
+  const [accountToDelete, setAccountToDelete] = useState(null)
 
   useEffect(() => {
     let isMounted = true
@@ -101,9 +155,46 @@ function AccountsPage() {
     0,
   )
 
-  function handleAccountCreated(account) {
-    setAccounts((currentAccounts) => [account, ...currentAccounts])
+  function openCreateForm() {
+    setAccountToEdit(null)
+    setIsFormOpen(true)
+  }
+
+  function openEditForm(account) {
+    setAccountToEdit(account)
+    setIsFormOpen(true)
+  }
+
+  function closeForm() {
     setIsFormOpen(false)
+    setAccountToEdit(null)
+  }
+
+  function handleAccountSaved(savedAccount) {
+    setAccounts((currentAccounts) => {
+      const alreadyExists = currentAccounts.some(
+        (account) => account._id === savedAccount._id,
+      )
+
+      if (!alreadyExists) return [savedAccount, ...currentAccounts]
+
+      return currentAccounts.map((account) =>
+        account._id === savedAccount._id ? savedAccount : account,
+      )
+    })
+    setIsFormOpen(false)
+    setAccountToEdit(null)
+  }
+
+  function openDeleteDialog(account) {
+    setAccountToDelete(account)
+  }
+
+  function handleAccountDeleted(accountId) {
+    setAccounts((currentAccounts) =>
+      currentAccounts.filter((account) => account._id !== accountId),
+    )
+    setAccountToDelete(null)
   }
 
   return (
@@ -119,7 +210,7 @@ function AccountsPage() {
           </span>
           <button
             className="accounts-add-button"
-            onClick={() => setIsFormOpen(true)}
+            onClick={openCreateForm}
             type="button"
           >
             <Plus size={16} aria-hidden="true" />
@@ -138,12 +229,7 @@ function AccountsPage() {
         </section>
       )}
 
-      {isLoading && (
-        <div className="accounts-state" role="status" aria-live="polite">
-          <span className="auth-loading__spinner" aria-hidden="true" />
-          <p>Cargando tus cuentas…</p>
-        </div>
-      )}
+      {isLoading && <AccountsLoadingState />}
 
       {!isLoading && errorMessage && (
         <div className="accounts-state accounts-state--error" role="alert">
@@ -168,7 +254,7 @@ function AccountsPage() {
           <p>Cuando registres una cuenta, su saldo aparecerá en esta sección.</p>
           <button
             className="accounts-add-button"
-            onClick={() => setIsFormOpen(true)}
+            onClick={openCreateForm}
             type="button"
           >
             <Plus size={16} aria-hidden="true" />
@@ -180,15 +266,29 @@ function AccountsPage() {
       {!isLoading && !errorMessage && accounts.length > 0 && (
         <section className="accounts-grid" aria-label="Tus cuentas">
           {accounts.map((account) => (
-            <AccountCard account={account} key={account._id} />
+            <AccountCard
+              account={account}
+              key={account._id}
+              onDelete={openDeleteDialog}
+              onEdit={openEditForm}
+            />
           ))}
         </section>
       )}
 
       {isFormOpen && (
         <AccountForm
-          onClose={() => setIsFormOpen(false)}
-          onCreated={handleAccountCreated}
+          account={accountToEdit}
+          onClose={closeForm}
+          onSaved={handleAccountSaved}
+        />
+      )}
+
+      {accountToDelete && (
+        <AccountDeleteDialog
+          account={accountToDelete}
+          onClose={() => setAccountToDelete(null)}
+          onDeleted={handleAccountDeleted}
         />
       )}
     </main>
