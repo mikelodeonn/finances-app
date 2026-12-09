@@ -533,6 +533,31 @@
   justify-content: space-between;
 }
 
+.account-card__actions {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+}
+
+.account-card__edit {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-muted-strong);
+  cursor: pointer;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+
+.account-card__edit:hover {
+  background: var(--color-primary-soft);
+  border-color: #d4e6db;
+  color: var(--color-primary);
+}
+
 .account-card__icon {
   align-items: center;
   border-radius: 10px;
@@ -756,6 +781,16 @@
 .account-form {
   display: grid;
   gap: 14px;
+}
+
+.account-form__note {
+  background: var(--color-background);
+  border-radius: 8px;
+  color: var(--color-muted-strong);
+  font-size: 10px;
+  line-height: 1.55;
+  margin: -5px 0 16px;
+  padding: 10px 11px;
 }
 
 .account-form__field {

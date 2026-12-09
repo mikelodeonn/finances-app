@@ -16,8 +16,18 @@ const accountTypeOptions = [
   { value: 'crédito', label: 'Crédito' },
 ]
 
-function AccountForm({ onClose, onCreated }) {
-  const [form, setForm] = useState(initialForm)
+function AccountForm({ account = null, onClose, onSaved }) {
+  const isEditing = Boolean(account)
+  const [form, setForm] = useState(() => ({
+    ...initialForm,
+    ...(account
+      ? {
+          name: account.name,
+          type: account.type,
+          description: account.description || '',
+        }
+      : {}),
+  }))
   const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -40,7 +50,7 @@ function AccountForm({ onClose, onCreated }) {
       setErrorMessage('El nombre no puede superar 100 caracteres.')
       return
     }
-    if (!Number.isFinite(balance) || balance < 0) {
+    if (!isEditing && (!Number.isFinite(balance) || balance < 0)) {
       setErrorMessage('El saldo debe ser un número igual o mayor que cero.')
       return
     }
@@ -53,16 +63,19 @@ function AccountForm({ onClose, onCreated }) {
     setIsSubmitting(true)
 
     try {
-      const createdAccount = await accountService.create({
+      const accountData = {
         name: cleanName,
         type: form.type,
-        balance,
         description: form.description.trim(),
-      })
-      onCreated(createdAccount)
+      }
+      const savedAccount = isEditing
+        ? await accountService.update(account._id, accountData)
+        : await accountService.create({ ...accountData, balance })
+      onSaved(savedAccount)
     } catch (error) {
       setErrorMessage(
-        error.response?.data?.message || 'No se pudo crear la cuenta. Inténtalo de nuevo.',
+        error.response?.data?.message ||
+          `No se pudo ${isEditing ? 'actualizar' : 'crear'} la cuenta. Inténtalo de nuevo.`,
       )
     } finally {
       setIsSubmitting(false)
@@ -79,8 +92,12 @@ function AccountForm({ onClose, onCreated }) {
       >
         <header className="account-modal__header">
           <div>
-            <p className="section-heading__eyebrow">NUEVA CUENTA</p>
-            <h2 id="account-form-title">Agrega una cuenta</h2>
+            <p className="section-heading__eyebrow">
+              {isEditing ? 'EDITAR CUENTA' : 'NUEVA CUENTA'}
+            </p>
+            <h2 id="account-form-title">
+              {isEditing ? 'Actualiza los datos' : 'Agrega una cuenta'}
+            </h2>
           </div>
           <button
             className="account-modal__close"
@@ -92,6 +109,12 @@ function AccountForm({ onClose, onCreated }) {
             <X size={18} aria-hidden="true" />
           </button>
         </header>
+
+        {isEditing && (
+          <p className="account-form__note">
+            El saldo se actualiza con tus movimientos y no se modifica desde aquí.
+          </p>
+        )}
 
         <form className="account-form" onSubmit={handleSubmit}>
           <label className="account-form__field">
@@ -119,22 +142,24 @@ function AccountForm({ onClose, onCreated }) {
             </select>
           </label>
 
-          <label className="account-form__field">
-            <span>Saldo inicial</span>
-            <div className="account-form__amount-input">
-              <span aria-hidden="true">$</span>
-              <input
-                inputMode="decimal"
-                min="0"
-                name="balance"
-                onChange={updateField}
-                placeholder="0.00"
-                step="0.01"
-                type="number"
-                value={form.balance}
-              />
-            </div>
-          </label>
+          {!isEditing && (
+            <label className="account-form__field">
+              <span>Saldo inicial</span>
+              <div className="account-form__amount-input">
+                <span aria-hidden="true">$</span>
+                <input
+                  inputMode="decimal"
+                  min="0"
+                  name="balance"
+                  onChange={updateField}
+                  placeholder="0.00"
+                  step="0.01"
+                  type="number"
+                  value={form.balance}
+                />
+              </div>
+            </label>
+          )}
 
           <label className="account-form__field">
             <span>Descripción <small>Opcional</small></span>
@@ -164,7 +189,13 @@ function AccountForm({ onClose, onCreated }) {
               Cancelar
             </button>
             <button className="account-form__submit" disabled={isSubmitting} type="submit">
-              {isSubmitting ? 'Guardando…' : 'Guardar cuenta'}
+              {isSubmitting
+                ? isEditing
+                  ? 'Actualizando…'
+                  : 'Guardando…'
+                : isEditing
+                  ? 'Guardar cambios'
+                  : 'Guardar cuenta'}
             </button>
           </div>
         </form>
