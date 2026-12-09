@@ -29,6 +29,18 @@ const authService = {
   logout() {
     window.localStorage.removeItem(AUTH_TOKEN_KEY)
   },
+
+  async requestPasswordReset(email) {
+    const { data } = await apiClient.post('/auth/forgotpassword', { email })
+    return data
+  },
+
+  async resetPassword(credentials) {
+    const { data } = await apiClient.post('/auth/reset-password', credentials)
+    return data
+  }
 }
+
+
 
 export default authService
