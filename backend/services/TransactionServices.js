@@ -111,6 +111,7 @@ async function getAll(userId, query) {
   const filter = { user: userId };
   if (query.type) filter.type = query.type;
   if (query.category) filter.category = query.category;
+  if (query.account) filter.account = query.account;
 
   if (query.startDate || query.endDate) {
     filter.date = {};

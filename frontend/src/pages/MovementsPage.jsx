@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowDownLeft, ArrowUpRight, Pencil, PiggyBank, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import ConfirmDialog from '../components/common/ConfirmDialog'
 import MovementForm from '../components/movements/MovementForm'
+import accountService from '../services/AccountService'
 import movementService from '../services/MovementService'
 
 const categoriesByType = {
@@ -32,6 +33,8 @@ function MovementsPage() {
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 })
   const [type, setType] = useState('')
   const [category, setCategory] = useState('')
+  const [account, setAccount] = useState('')
+  const [accounts, setAccounts] = useState([])
   const [page, setPage] = useState(1)
   const [reloadCount, setReloadCount] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
@@ -45,6 +48,25 @@ function MovementsPage() {
   useEffect(() => {
     let isMounted = true
 
+    async function loadAccounts() {
+      try {
+        const result = await accountService.getAll()
+        if (isMounted) setAccounts(Array.isArray(result) ? result : [])
+      } catch {
+        // si falla, el filtro de cuenta queda sin opciones; el listado sigue funcionando
+      }
+    }
+
+    loadAccounts()
+
+    return () => {
+      isMounted = false
+    }
+  }, [reloadCount])
+
+  useEffect(() => {
+    let isMounted = true
+
     async function loadMovements() {
       setIsLoading(true)
       setErrorMessage('')
@@ -53,6 +75,7 @@ function MovementsPage() {
         const result = await movementService.getAll({
           type: type || undefined,
           category: category || undefined,
+          account: account || undefined,
           page,
         })
         if (isMounted) {
@@ -75,7 +98,7 @@ function MovementsPage() {
     return () => {
       isMounted = false
     }
-  }, [type, category, page, reloadCount])
+  }, [type, category, account, page, reloadCount])
 
   function handleTypeChange(event) {
     setType(event.target.value)
@@ -88,11 +111,17 @@ function MovementsPage() {
     setPage(1)
   }
 
+  function handleAccountChange(event) {
+    setAccount(event.target.value)
+    setPage(1)
+  }
+
   function handleMovementCreated() {
     setIsFormOpen(false)
-    if (type || category || page !== 1) {
+    if (type || category || account || page !== 1) {
       setType('')
       setCategory('')
+      setAccount('')
       setPage(1)
       return
     }
@@ -192,6 +221,15 @@ function MovementsPage() {
                     {item.charAt(0).toUpperCase() + item.slice(1)}
                   </option>
                 ))}
+            </select>
+          </label>
+          <label>
+            <span>Cuenta</span>
+            <select onChange={handleAccountChange} value={account}>
+              <option value="">Todas las cuentas</option>
+              {accounts.map((item) => (
+                <option key={item._id} value={item._id}>{item.name}</option>
+              ))}
             </select>
           </label>
         </div>

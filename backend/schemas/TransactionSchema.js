@@ -43,6 +43,7 @@ const updateTransactionSchema = Joi.object({
 }).min(1);
 
 const listTransactionsSchema = Joi.object({
+  account: Joi.string().hex().length(24),
   type: Joi.string().valid(...TRANSACTION_TYPES),
   category: Joi.string().valid(...ALL_CATEGORIES),
   startDate: Joi.string().isoDate(),

@@ -13,9 +13,9 @@ const movementService = {
     return data.transaction
   },
 
-  async getAll({ type, category, page = 1, limit = 10 } = {}) {
+  async getAll({ type, category, account, page = 1, limit = 10 } = {}) {
     const { data } = await apiClient.get(movementsPath, {
-      params: { type, category, page, limit },
+      params: { type, category, account, page, limit },
     })
     return data
   },
