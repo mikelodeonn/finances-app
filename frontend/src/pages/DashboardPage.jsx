@@ -1,42 +1,94 @@
+import { useEffect, useState } from 'react'
 import {
   ArrowDownLeft,
   ArrowUpRight,
   CalendarDays,
   CircleDollarSign,
   Plus,
+  RefreshCw,
   UserRound,
   Wallet,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SummaryCard from '../components/dashboard/SummaryCard'
 import { useAuth } from '../contexts/AuthContext'
+import accountService from '../services/AccountService'
 
-const summaryItems = [
-  {
-    label: 'Saldo total',
-    amount: '—',
-    icon: Wallet,
-    tone: 'green',
-    note: 'Se mostrará al conectar tus datos',
-  },
-  {
-    label: 'Ingresos del mes',
-    amount: '—',
-    icon: ArrowDownLeft,
-    tone: 'blue',
-    note: 'Se mostrará al conectar tus datos',
-  },
-  {
-    label: 'Gastos del mes',
-    amount: '—',
-    icon: ArrowUpRight,
-    tone: 'orange',
-    note: 'Se mostrará al conectar tus datos',
-  },
-]
+const currencyFormatter = new Intl.NumberFormat('es-MX', {
+  style: 'currency',
+  currency: 'MXN',
+})
 
 function DashboardPage() {
   const { user } = useAuth()
+  const [accounts, setAccounts] = useState([])
+  const [isLoadingAccounts, setIsLoadingAccounts] = useState(true)
+  const [accountsError, setAccountsError] = useState('')
+  const [reloadCount, setReloadCount] = useState(0)
+
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadAccounts() {
+      setIsLoadingAccounts(true)
+      setAccountsError('')
+
+      try {
+        const result = await accountService.getAll()
+        if (isMounted) setAccounts(Array.isArray(result) ? result : [])
+      } catch (error) {
+        if (isMounted) {
+          setAccountsError(
+            error.response?.data?.message || 'No se pudo cargar el saldo de tus cuentas.',
+          )
+        }
+      } finally {
+        if (isMounted) setIsLoadingAccounts(false)
+      }
+    }
+
+    loadAccounts()
+
+    return () => {
+      isMounted = false
+    }
+  }, [reloadCount])
+
+  const totalBalance = accounts.reduce(
+    (total, account) => total + (Number(account.balance) || 0),
+    0,
+  )
+  const summaryItems = [
+    {
+      label: 'Saldo total',
+      amount: isLoadingAccounts
+        ? '…'
+        : accountsError
+          ? '—'
+          : currencyFormatter.format(totalBalance),
+      icon: Wallet,
+      tone: 'green',
+      note: isLoadingAccounts
+        ? 'Cargando…'
+        : accountsError
+          ? 'No disponible'
+          : `${accounts.length} ${accounts.length === 1 ? 'cuenta' : 'cuentas'}`,
+    },
+    {
+      label: 'Ingresos del mes',
+      amount: '—',
+      icon: ArrowDownLeft,
+      tone: 'blue',
+      note: 'Próximamente',
+    },
+    {
+      label: 'Gastos del mes',
+      amount: '—',
+      icon: ArrowUpRight,
+      tone: 'orange',
+      note: 'Próximamente',
+    },
+  ]
 
   return (
     <main className="main-content">
@@ -70,7 +122,11 @@ function DashboardPage() {
         </div>
       </section>
 
-      <section className="summary-section" aria-labelledby="summary-title">
+      <section
+        className="summary-section"
+        aria-labelledby="summary-title"
+        aria-busy={isLoadingAccounts}
+      >
         <div className="section-heading">
           <div>
             <p className="section-heading__eyebrow">VISTA GENERAL</p>
@@ -87,6 +143,19 @@ function DashboardPage() {
             <SummaryCard key={item.label} {...item} />
           ))}
         </div>
+        {accountsError && (
+          <div className="summary-error" role="alert">
+            <p>{accountsError}</p>
+            <button
+              className="summary-error__retry"
+              onClick={() => setReloadCount((count) => count + 1)}
+              type="button"
+            >
+              <RefreshCw size={14} aria-hidden="true" />
+              Reintentar
+            </button>
+          </div>
+        )}
       </section>
 
       <section className="activity-panel" aria-labelledby="activity-title">
