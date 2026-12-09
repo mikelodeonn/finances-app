@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownLeft, ArrowUpRight, PiggyBank, RefreshCw } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, PiggyBank, Plus, RefreshCw } from 'lucide-react'
+import MovementForm from '../components/movements/MovementForm'
 import movementService from '../services/MovementService'
 
 const categoriesByType = {
@@ -34,6 +35,7 @@ function MovementsPage() {
   const [reloadCount, setReloadCount] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
+  const [isFormOpen, setIsFormOpen] = useState(false)
 
   useEffect(() => {
     let isMounted = true
@@ -81,6 +83,17 @@ function MovementsPage() {
     setPage(1)
   }
 
+  function handleMovementCreated() {
+    setIsFormOpen(false)
+    if (type || category || page !== 1) {
+      setType('')
+      setCategory('')
+      setPage(1)
+      return
+    }
+    setReloadCount((count) => count + 1)
+  }
+
   return (
     <main className="main-content movements-page">
       <header className="topbar">
@@ -88,6 +101,14 @@ function MovementsPage() {
           <p className="topbar__eyebrow">TU ESPACIO FINANCIERO</p>
           <h1 className="topbar__title">Movimientos</h1>
         </div>
+        <button
+          className="accounts-add-button"
+          onClick={() => setIsFormOpen(true)}
+          type="button"
+        >
+          <Plus size={16} aria-hidden="true" />
+          <span>Nuevo movimiento</span>
+        </button>
       </header>
 
       <section className="activity-panel movements-panel" aria-labelledby="movements-title">
@@ -216,6 +237,13 @@ function MovementsPage() {
           </>
         )}
       </section>
+
+      {isFormOpen && (
+        <MovementForm
+          onClose={() => setIsFormOpen(false)}
+          onCreated={handleMovementCreated}
+        />
+      )}
     </main>
   )
 }

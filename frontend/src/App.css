@@ -1060,6 +1060,40 @@
   width: 100%;
 }
 
+.movement-form-modal {
+  max-width: 560px;
+}
+
+.movement-form__loading,
+.movement-form__notice {
+  align-items: center;
+  color: var(--color-muted-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  min-height: 160px;
+  text-align: center;
+}
+
+.movement-form__loading p,
+.movement-form__notice p {
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.movement-form__notice a {
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.movement-form__notice a:hover {
+  text-decoration: underline;
+}
+
 .account-modal__header {
   align-items: flex-start;
   display: flex;
