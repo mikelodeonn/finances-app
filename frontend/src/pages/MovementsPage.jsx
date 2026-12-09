@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownLeft, ArrowUpRight, Pencil, PiggyBank, Plus, RefreshCw } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, Pencil, PiggyBank, Plus, RefreshCw, Trash2 } from 'lucide-react'
+import ConfirmDialog from '../components/common/ConfirmDialog'
 import MovementForm from '../components/movements/MovementForm'
 import movementService from '../services/MovementService'
 
@@ -37,6 +38,9 @@ function MovementsPage() {
   const [errorMessage, setErrorMessage] = useState('')
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [movementToEdit, setMovementToEdit] = useState(null)
+  const [movementToDelete, setMovementToDelete] = useState(null)
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
 
   useEffect(() => {
     let isMounted = true
@@ -104,6 +108,37 @@ function MovementsPage() {
     setIsFormOpen(false)
     setMovementToEdit(null)
     setReloadCount((count) => count + 1)
+  }
+
+  function askDelete(movement) {
+    setDeleteError('')
+    setMovementToDelete(movement)
+  }
+
+  function closeDeleteDialog() {
+    if (isDeleting) return
+    setMovementToDelete(null)
+    setDeleteError('')
+  }
+
+  async function handleDelete() {
+    setIsDeleting(true)
+    setDeleteError('')
+    try {
+      await movementService.remove(movementToDelete._id)
+      setMovementToDelete(null)
+      if (movements.length === 1 && page > 1) {
+        setPage((currentPage) => currentPage - 1) // el efecto recarga solo
+      } else {
+        setReloadCount((count) => count + 1)
+      }
+    } catch (error) {
+      setDeleteError(
+        error.response?.data?.message || 'No se pudo eliminar el movimiento.',
+      )
+    } finally {
+      setIsDeleting(false)
+    }
   }
 
   return (
@@ -234,6 +269,15 @@ function MovementsPage() {
                     >
                       <Pencil size={15} aria-hidden="true" />
                     </button>
+                    <button
+                      className="movement-row__edit"
+                      onClick={() => askDelete(movement)}
+                      type="button"
+                      aria-label={`Eliminar movimiento ${movement.description || typeLabels[movement.type]}`}
+                      title="Eliminar movimiento"
+                    >
+                      <Trash2 size={15} aria-hidden="true" />
+                    </button>
                   </article>
                 )
               })}
@@ -270,6 +314,17 @@ function MovementsPage() {
             setMovementToEdit(null)
           }}
           onSaved={movementToEdit ? handleMovementSaved : handleMovementCreated}
+        />
+      )}
+
+      {movementToDelete && (
+        <ConfirmDialog
+          title="Eliminar movimiento"
+          message={`¿Eliminar "${movementToDelete.description || typeLabels[movementToDelete.type]}" por ${currencyFormatter.format(Number(movementToDelete.amount) || 0)}? El saldo de la cuenta se ajustará.`}
+          isLoading={isDeleting}
+          errorMessage={deleteError}
+          onConfirm={handleDelete}
+          onCancel={closeDeleteDialog}
         />
       )}
     </main>

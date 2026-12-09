@@ -19,6 +19,10 @@ const movementService = {
     })
     return data
   },
+
+  async remove(movementId) {
+    await apiClient.delete(`${movementsPath}/${movementId}`)
+  },
 }
 
 export default movementService
