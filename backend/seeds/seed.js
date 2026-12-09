@@ -1,4 +1,6 @@
 require('dotenv').config();
+
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs'); // usa la misma librería que AuthServices (bcrypt o bcryptjs)
 const User = require('../models/User');
