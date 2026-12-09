@@ -519,6 +519,82 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.accounts-loading {
+  margin-top: 15px;
+}
+
+.accounts-loading__message {
+  color: var(--color-muted-strong);
+  font-size: 11px;
+  margin: 0 0 10px;
+}
+
+.accounts-loading__top,
+.account-loading__balance {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.account-loading__block {
+  animation: account-loading-pulse 1.4s ease-in-out infinite;
+  background: linear-gradient(90deg, #edf1ed 25%, #f6f8f6 50%, #edf1ed 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+.account-loading__icon {
+  border-radius: 10px;
+  height: 39px;
+  width: 39px;
+}
+
+.account-loading__type {
+  height: 22px;
+  width: 70px;
+}
+
+.account-loading__name {
+  height: 17px;
+  margin-top: 18px;
+  width: 58%;
+}
+
+.account-loading__description {
+  height: 11px;
+  margin-top: 8px;
+  width: 76%;
+}
+
+.account-loading__balance {
+  border-top: 1px solid var(--color-border);
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 13px;
+}
+
+.account-loading__label {
+  height: 10px;
+  width: 36%;
+}
+
+.account-loading__amount {
+  height: 22px;
+  width: 54%;
+}
+
+@keyframes account-loading-pulse {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
 .account-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -1411,5 +1487,9 @@
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .account-loading__block {
+    animation: none;
   }
 }

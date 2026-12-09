@@ -30,6 +30,35 @@ function formatCurrency(value) {
   return currencyFormatter.format(Number(value) || 0)
 }
 
+function AccountsLoadingState() {
+  return (
+    <section
+      className="accounts-loading"
+      aria-label="Cargando cuentas"
+      aria-busy="true"
+      role="status"
+    >
+      <p className="accounts-loading__message">Cargando tus cuentas…</p>
+      <div className="accounts-grid" aria-hidden="true">
+        {[1, 2, 3].map((placeholder) => (
+          <article className="account-card account-card--loading" key={placeholder}>
+            <div className="account-loading__top">
+              <span className="account-loading__block account-loading__icon" />
+              <span className="account-loading__block account-loading__type" />
+            </div>
+            <span className="account-loading__block account-loading__name" />
+            <span className="account-loading__block account-loading__description" />
+            <div className="account-loading__balance">
+              <span className="account-loading__block account-loading__label" />
+              <span className="account-loading__block account-loading__amount" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function AccountCard({ account, onEdit, onDelete }) {
   const type = accountTypes[account.type] || {
     label: account.type || 'Cuenta',
@@ -200,12 +229,7 @@ function AccountsPage() {
         </section>
       )}
 
-      {isLoading && (
-        <div className="accounts-state" role="status" aria-live="polite">
-          <span className="auth-loading__spinner" aria-hidden="true" />
-          <p>Cargando tus cuentas…</p>
-        </div>
-      )}
+      {isLoading && <AccountsLoadingState />}
 
       {!isLoading && errorMessage && (
         <div className="accounts-state accounts-state--error" role="alert">
