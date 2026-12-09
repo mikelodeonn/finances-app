@@ -558,6 +558,25 @@
   color: var(--color-primary);
 }
 
+.account-card__delete {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-muted-strong);
+  cursor: pointer;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+
+.account-card__delete:hover {
+  background: #fff1ef;
+  border-color: #f0d7d3;
+  color: #a43c31;
+}
+
 .account-card__icon {
   align-items: center;
   border-radius: 10px;
@@ -758,6 +777,52 @@
   font-size: 19px;
   letter-spacing: -0.4px;
   margin: 0;
+}
+
+.account-delete-dialog__icon {
+  align-items: center;
+  background: #fff1ef;
+  border-radius: 10px;
+  color: #a43c31;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  margin-bottom: 12px;
+  width: 40px;
+}
+
+.account-delete-dialog__description {
+  color: var(--color-muted-strong);
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+
+.account-delete-dialog__description strong {
+  color: var(--color-ink);
+}
+
+.account-delete-dialog__confirm {
+  background: #a43c31;
+  border: 1px solid #a43c31;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  min-height: 38px;
+  padding: 0 13px;
+}
+
+.account-delete-dialog__confirm:hover:not(:disabled) {
+  background: #8f3027;
+  border-color: #8f3027;
+}
+
+.account-delete-dialog__confirm:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .account-modal__close {

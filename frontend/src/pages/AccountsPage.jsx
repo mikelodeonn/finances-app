@@ -7,8 +7,10 @@ import {
   PiggyBank,
   Plus,
   RefreshCw,
+  Trash2,
   Wallet,
 } from 'lucide-react'
+import AccountDeleteDialog from '../components/accounts/AccountDeleteDialog'
 import AccountForm from '../components/accounts/AccountForm'
 import accountService from '../services/AccountService'
 
@@ -28,7 +30,7 @@ function formatCurrency(value) {
   return currencyFormatter.format(Number(value) || 0)
 }
 
-function AccountCard({ account, onEdit }) {
+function AccountCard({ account, onEdit, onDelete }) {
   const type = accountTypes[account.type] || {
     label: account.type || 'Cuenta',
     icon: Wallet,
@@ -52,6 +54,15 @@ function AccountCard({ account, onEdit }) {
             title="Editar cuenta"
           >
             <Pencil size={15} aria-hidden="true" />
+          </button>
+          <button
+            className="account-card__delete"
+            onClick={() => onDelete(account)}
+            type="button"
+            aria-label={`Eliminar cuenta ${account.name}`}
+            title="Eliminar cuenta"
+          >
+            <Trash2 size={15} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -80,6 +91,7 @@ function AccountsPage() {
   const [reloadCount, setReloadCount] = useState(0)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [accountToEdit, setAccountToEdit] = useState(null)
+  const [accountToDelete, setAccountToDelete] = useState(null)
 
   useEffect(() => {
     let isMounted = true
@@ -143,6 +155,17 @@ function AccountsPage() {
     })
     setIsFormOpen(false)
     setAccountToEdit(null)
+  }
+
+  function openDeleteDialog(account) {
+    setAccountToDelete(account)
+  }
+
+  function handleAccountDeleted(accountId) {
+    setAccounts((currentAccounts) =>
+      currentAccounts.filter((account) => account._id !== accountId),
+    )
+    setAccountToDelete(null)
   }
 
   return (
@@ -219,7 +242,12 @@ function AccountsPage() {
       {!isLoading && !errorMessage && accounts.length > 0 && (
         <section className="accounts-grid" aria-label="Tus cuentas">
           {accounts.map((account) => (
-            <AccountCard account={account} key={account._id} onEdit={openEditForm} />
+            <AccountCard
+              account={account}
+              key={account._id}
+              onDelete={openDeleteDialog}
+              onEdit={openEditForm}
+            />
           ))}
         </section>
       )}
@@ -229,6 +257,14 @@ function AccountsPage() {
           account={accountToEdit}
           onClose={closeForm}
           onSaved={handleAccountSaved}
+        />
+      )}
+
+      {accountToDelete && (
+        <AccountDeleteDialog
+          account={accountToDelete}
+          onClose={() => setAccountToDelete(null)}
+          onDeleted={handleAccountDeleted}
         />
       )}
     </main>
