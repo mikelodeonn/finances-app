@@ -1,11 +1,13 @@
 import {
   ArrowLeftRight,
   LayoutDashboard,
+  LogOut,
   Target,
   UserRound,
   Wallet,
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../../contexts/AuthContext'
 
 const navigation = [
   { label: 'Resumen', href: '/', icon: LayoutDashboard },
@@ -15,6 +17,8 @@ const navigation = [
 ]
 
 function Sidebar() {
+  const { user, logout } = useAuth()
+
   return (
     <aside className="sidebar" aria-label="Navegación principal">
       <NavLink className="brand" to="/" aria-label="Finanzas, ir al resumen">
@@ -46,9 +50,18 @@ function Sidebar() {
           <UserRound size={16} strokeWidth={1.8} />
         </span>
         <span className="sidebar__profile-copy">
-          <strong>Mi perfil</strong>
-          <span>Finanzas personales</span>
+          <strong>{user?.name || 'Mi perfil'}</strong>
+          <span>{user?.email || 'Finanzas personales'}</span>
         </span>
+        <button
+          className="sidebar__logout"
+          onClick={logout}
+          type="button"
+          aria-label="Cerrar sesión"
+          title="Cerrar sesión"
+        >
+          <LogOut size={16} aria-hidden="true" />
+        </button>
       </div>
     </aside>
   )

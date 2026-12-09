@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SummaryCard from '../components/dashboard/SummaryCard'
+import { useAuth } from '../contexts/AuthContext'
 
 const summaryItems = [
   {
@@ -35,6 +36,8 @@ const summaryItems = [
 ]
 
 function DashboardPage() {
+  const { user } = useAuth()
+
   return (
     <main className="main-content">
       <header className="topbar">
@@ -42,12 +45,12 @@ function DashboardPage() {
           <p className="topbar__eyebrow">TU ESPACIO FINANCIERO</p>
           <h1 className="topbar__title">Resumen</h1>
         </div>
-        <button className="profile-button" type="button">
+        <div className="profile-button" title={user?.email || undefined}>
           <span className="profile-button__avatar" aria-hidden="true">
             <UserRound size={16} strokeWidth={1.8} />
           </span>
-          <span>Mi perfil</span>
-        </button>
+          <span>{user?.name || 'Mi perfil'}</span>
+        </div>
       </header>
 
       <section className="welcome-panel" aria-labelledby="welcome-title">
