@@ -31,7 +31,7 @@ const authService = {
   },
 
   async requestPasswordReset(email) {
-    const { data } = await apiClient.post('/auth/forgotpassword', { email })
+    const { data } = await apiClient.post('/auth/forgot-password', { email })
     return data
   },
 

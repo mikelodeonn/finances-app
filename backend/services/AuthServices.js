@@ -91,7 +91,7 @@ function hashResetCode(code) {
     .digest('hex');
 }
 
-async function requestPasswordReset(email, code, newPassword) {
+async function requestPasswordReset(email) {
   const normalizedEmail = email.trim().toLowerCase();
   const user = await User.findOne({ email: normalizedEmail });
 
@@ -101,7 +101,7 @@ async function requestPasswordReset(email, code, newPassword) {
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT || 587);
   const smtpUser = process.env.SMTP_USER;
-  const smtpPassword = process.env.SMTP_PASS;
+  const smtpPassword = process.env.SMTP_PASSWORD || process.env.SMTP_PASS;
 
   if (!host || !smtpUser || !smtpPassword) {
     throw httpError(500, 'Configuración de correo no disponible');

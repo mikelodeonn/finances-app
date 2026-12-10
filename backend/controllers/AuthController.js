@@ -24,6 +24,28 @@ async function login(req, res, next) {
   }
 }
 
+async function requestPasswordReset(req, res, next) {
+  try {
+    await authServices.requestPasswordReset(req.body.email);
+    return res.status(200).json({
+      message: 'Si el correo está registrado, recibirás un código de verificación.',
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function resetPassword(req, res, next) {
+  try {
+    await authServices.resetPassword(req.body);
+    return res.status(200).json({
+      message: 'Contraseña actualizada correctamente',
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 async function getCurrentUser(req, res, next) {
   try {
     const user = await authServices.getCurrentUser(req.auth.userId);
@@ -33,4 +55,10 @@ async function getCurrentUser(req, res, next) {
   }
 }
 
-module.exports = { register, login, getCurrentUser };
+module.exports = {
+  register,
+  login,
+  requestPasswordReset,
+  resetPassword,
+  getCurrentUser,
+};
