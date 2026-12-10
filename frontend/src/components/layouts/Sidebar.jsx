@@ -23,9 +23,9 @@ function Sidebar() {
 
   return (
     <aside className="sidebar" aria-label="Navegación principal">
-      <NavLink className="brand" to="/" aria-label="Finanzas, ir al resumen">
+      <NavLink className="brand" to="/" aria-label="FinanTICS, ir al resumen">
         <img className="brand__logo" src={brandLogo} alt="" />
-        <span className="brand__name">finanzas</span>
+        <span className="brand__name">FinanTICS</span>
       </NavLink>
 
       <p className="sidebar__caption">MENÚ</p>

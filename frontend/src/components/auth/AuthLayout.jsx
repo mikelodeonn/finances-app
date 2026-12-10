@@ -5,9 +5,9 @@ function AuthLayout({ title, description, footerText, footerLink, footerLabel, c
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="auth-title">
-        <Link className="auth-brand" to="/login" aria-label="Finanzas">
+        <Link className="auth-brand" to="/login" aria-label="FinanTICS">
           <img className="auth-brand__logo" src={brandLogo} alt="" />
-          <span>finanzas</span>
+          <span>FinanTICS</span>
         </Link>
 
         <div className="auth-card__heading">
