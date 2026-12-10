@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
+import brandLogo from '../../assets/finanzas-logo.png'
 
 const navigation = [
   { label: 'Resumen', href: '/', icon: LayoutDashboard },
@@ -22,9 +23,7 @@ function Sidebar() {
   return (
     <aside className="sidebar" aria-label="Navegación principal">
       <NavLink className="brand" to="/" aria-label="Finanzas, ir al resumen">
-        <span className="brand__mark" aria-hidden="true">
-          F
-        </span>
+        <img className="brand__logo" src={brandLogo} alt="" />
         <span className="brand__name">finanzas</span>
       </NavLink>
 

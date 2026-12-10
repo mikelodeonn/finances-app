@@ -1,14 +1,12 @@
-import { Wallet } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import brandLogo from '../../assets/finanzas-logo.png'
 
 function AuthLayout({ title, description, footerText, footerLink, footerLabel, children }) {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="auth-title">
         <Link className="auth-brand" to="/login" aria-label="Finanzas">
-          <span className="auth-brand__mark" aria-hidden="true">
-            <Wallet size={20} strokeWidth={1.8} />
-          </span>
+          <img className="auth-brand__logo" src={brandLogo} alt="" />
           <span>finanzas</span>
         </Link>
 

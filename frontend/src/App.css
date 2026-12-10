@@ -23,17 +23,12 @@
   text-decoration: none;
 }
 
-.brand__mark {
-  align-items: center;
-  background: var(--color-primary);
-  border-radius: 12px;
-  color: white;
-  display: inline-flex;
-  font-family: var(--font-display);
-  font-size: 22px;
-  height: 39px;
-  justify-content: center;
-  width: 39px;
+.brand__logo {
+  display: block;
+  flex: 0 0 auto;
+  height: 40px;
+  object-fit: contain;
+  width: 40px;
 }
 
 .brand__name {
@@ -1422,15 +1417,12 @@
   text-decoration: none;
 }
 
-.auth-brand__mark {
-  align-items: center;
-  background: var(--color-primary);
-  border-radius: 9px;
-  color: white;
-  display: inline-flex;
-  height: 34px;
-  justify-content: center;
-  width: 34px;
+.auth-brand__logo {
+  display: block;
+  flex: 0 0 auto;
+  height: 36px;
+  object-fit: contain;
+  width: 36px;
 }
 
 .auth-card__heading {
@@ -2257,9 +2249,7 @@
     margin: 0 0 9px 2px;
   }
 
-  .brand__mark {
-    border-radius: 9px;
-    font-size: 17px;
+  .brand__logo {
     height: 30px;
     width: 30px;
   }
