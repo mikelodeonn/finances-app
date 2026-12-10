@@ -3,8 +3,9 @@ import Sidebar from './components/layouts/Sidebar'
 import { GuestRoute, ProtectedRoute } from './components/routes/RouteGuards'
 import AccountsPage from './pages/AccountsPage'
 import DashboardPage from './pages/DashboardPage'
+import GoalDetailPage from './pages/GoalDetailPage'
+import GoalsPage from './pages/GoalsPage'
 import LoginPage from './pages/LoginPage'
-import ModulePage from './pages/ModulePage'
 import MovementsPage from './pages/MovementsPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
@@ -53,15 +54,8 @@ function App() {
           <Route index element={<DashboardPage />} />
           <Route path="movimientos" element={<MovementsPage />} />
           <Route path="cuentas" element={<AccountsPage />} />
-          <Route
-            path="metas"
-            element={
-              <ModulePage
-                title="Metas de ahorro"
-                description="Define tus objetivos y sigue el avance de tus ahorros."
-              />
-            }
-          />
+          <Route path="metas" element={<GoalsPage />} />
+          <Route path="metas/:goalId" element={<GoalDetailPage />} />
         </Route>
       </Route>
 

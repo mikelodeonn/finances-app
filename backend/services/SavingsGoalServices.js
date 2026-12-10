@@ -54,7 +54,19 @@ async function getById(userId, goalId) {
   if (!goal) {
     throw httpError(404, 'Meta de ahorro no encontrada');
   }
-  return (await addProgress([goal], userId))[0];
+
+  const [goalWithProgress] = await addProgress([goal], userId);
+  const contributions = await Transaction.find({
+    user: userId,
+    goal: goalId,
+    type: 'saving',
+  })
+    .select('_id amount description date account createdAt')
+    .populate('account', 'name type')
+    .sort({ date: -1, createdAt: -1 })
+    .lean();
+
+  return { ...goalWithProgress, contributions };
 }
 
 async function update(userId, goalId, goalData) {
