@@ -1,15 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --color-primary: #176b4d;
-  --color-primary-dark: #10543c;
-  --color-primary-soft: #e9f3ee;
-  --color-background: #f6f8f6;
+  --color-primary: #0e7490;
+  --color-primary-dark: #082f49;
+  --color-primary-soft: #bae6fd;
+  --color-background: #f0fdff;
   --color-surface: #ffffff;
-  --color-ink: #1e2b25;
-  --color-muted-strong: #647169;
-  --color-muted: #89948d;
-  --color-border: #e7ece8;
+  --color-ink: #082f49;
+  --color-muted-strong: #315568;
+  --color-muted: #466675;
+  --color-border: #bae6fd;
+  --color-accent: #22c55e;
   --sidebar-width: 238px;
   --font-body: 'DM Sans', 'Segoe UI', sans-serif;
   --font-display: 'Manrope', 'Segoe UI', sans-serif;
@@ -59,11 +60,11 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgb(23 107 77 / 32%);
+  outline: 3px solid rgb(14 116 144 / 38%);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: #cce6d8;
+  background: var(--color-primary-soft);
   color: var(--color-ink);
 }
