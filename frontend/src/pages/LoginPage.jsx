@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/auth/AuthLayout'
 import { useAuth } from '../contexts/AuthContext'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 function LoginPage() {
   const { login, getErrorMessage } = useAuth()
