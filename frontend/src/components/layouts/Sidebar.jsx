@@ -15,6 +15,7 @@ const navigation = [
   { label: 'Movimientos', href: '/movimientos', icon: ArrowLeftRight },
   { label: 'Cuentas', href: '/cuentas', icon: Wallet },
   { label: 'Metas de ahorro', href: '/metas', icon: Target },
+  { label: 'Mi perfil', href: '/perfil', icon: UserRound },
 ]
 
 function Sidebar() {
