@@ -8,6 +8,7 @@ import ModulePage from './pages/ModulePage'
 import MovementsPage from './pages/MovementsPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import './App.css'
 
 function PrivateLayout() {
@@ -35,6 +36,14 @@ function App() {
         element={
           <GuestRoute>
             <RegisterPage />
+          </GuestRoute>
+        }
+      />
+      <Route
+        path="/recuperar-contrasena"
+        element={
+          <GuestRoute>
+            <ForgotPasswordPage />
           </GuestRoute>
         }
       />

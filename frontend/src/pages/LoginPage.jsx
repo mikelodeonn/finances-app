@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/auth/AuthLayout'
 import { useAuth } from '../contexts/AuthContext'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 function LoginPage() {
   const { login, getErrorMessage } = useAuth()
@@ -69,6 +70,9 @@ function LoginPage() {
             value={form.password}
           />
         </label>
+        <Link className="auth-recovery-link" to="/recuperar-contrasena">
+          ¿Olvidaste tu contraseña?
+        </Link>
 
         {errorMessage && (
           <p className="auth-form__error" role="alert">
